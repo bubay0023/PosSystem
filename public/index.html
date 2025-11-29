@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern POS System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                    <h1>POS System</h1>
+                </div>
+                <div class="header-actions">
+                    <span id="welcomeUser" style="margin-right: 1rem; color: #667eea; font-weight: 600;"></span>
+                    <button class="btn-icon" onclick="window.location.href='/inventory.html'">
+                        <i class="fas fa-warehouse"></i>
+                        <span>Inventory</span>
+                    </button>
+                    <button class="btn-icon" onclick="showInvoiceHistory()">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </button>
+                    <button class="btn-icon" onclick="toggleAddProduct()">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add Product</span>
+                    </button>
+                    <button class="btn-icon" onclick="logout()" style="background: #dc3545;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Products -->
+            <div class="products-panel">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+                </div>
+
+                <!-- Add Product Form -->
+                <div id="addProductForm" class="add-product-form" style="display: none;">
+                    <h3><i class="fas fa-box"></i> Add New Product</h3>
+                    <form onsubmit="addProduct(event)">
+                        <div class="form-grid">
+                            <input type="text" id="productName" placeholder="Product Name *" required>
+                            <input type="number" id="productPrice" step="0.01" placeholder="Price *" required>
+                            <input type="text" id="productRack" placeholder="Rack No">
+                            <input type="number" id="productStock" placeholder="Stock Quantity">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Save Product
+                            </button>
+                            <button type="button" class="btn-secondary" onclick="toggleAddProduct()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Products Grid -->
+                <div id="productsGrid" class="products-grid"></div>
+            </div>
+
+            <!-- Right Panel - Cart & Checkout -->
+            <div class="cart-panel">
+                <div class="customer-section">
+                    <h3><i class="fas fa-user"></i> Customer Details</h3>
+                    <input type="text" id="customerName" placeholder="Customer Name *" class="input-field">
+                    <input type="text" id="customerContact" placeholder="Contact Number" class="input-field">
+                </div>
+
+                <div class="cart-section">
+                    <h3><i class="fas fa-shopping-cart"></i> Cart Items</h3>
+                    <div id="cartItems" class="cart-items"></div>
+                </div>
+
+                <div class="billing-section">
+                    <div class="billing-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="billing-row">
+                        <span>Discount:</span>
+                        <input type="number" id="discount" value="0" step="0.01" class="input-small" onchange="updateTotal()">
+                    </div>
+                    <div class="billing-row">
+                        <span>Tax:</span>
+                        <input type="number" id="tax" value="0" step="0.01" class="input-small" onchange="updateTotal()">
+                    </div>
+                    <div class="billing-row total-row">
+                        <span>TOTAL:</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+                </div>
+
+                <button class="btn-checkout" onclick="generateInvoice()">
+                    <i class="fas fa-print"></i> Generate & Print Invoice
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice History Modal -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-history"></i> Invoice History</h2>
+                <button class="btn-close" onclick="closeHistoryModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="padding: 1rem 1.5rem; background: #f8f9fa; border-bottom: 1px solid #e0e0e0;">
+                <div style="display: flex; gap: 0.75rem; align-items: center;">
+                    <input 
+                        type="text" 
+                        id="searchContact" 
+                        placeholder="Search by mobile number..." 
+                        style="flex: 1; padding: 0.75rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;"
+                        onkeyup="searchInvoicesByContact()"
+                    >
+                    <button 
+                        onclick="showInvoiceHistory()" 
+                        style="padding: 0.75rem 1.5rem; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;"
+                    >
+                        <i class="fas fa-refresh"></i> Show All
+                    </button>
+                </div>
+            </div>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
