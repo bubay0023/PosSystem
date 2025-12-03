@@ -15,18 +15,24 @@ A beautiful, modern Point of Sale system built with vanilla JavaScript, Express,
 - Customer name and contact details
 - Invoice generation with unique bill numbers
 - Print invoices directly from browser
-- Add inventory products with name, price, and rack number
+- Inventory management with charts and statistics
+- Stock validation and automatic updates
+- Search invoices by mobile number
+- Edit and delete products
 - Apply discount and tax to invoices
-- View invoice history
+- Secure login system
 
 ## Tech Stack
 
 - **Frontend**: Vanilla JavaScript, HTML5, CSS3
 - **Backend**: Node.js, Express
 - **Database**: SQLite (better-sqlite3)
+- **Charts**: Chart.js
 - **Icons**: Font Awesome 6
 
 ## Installation
+
+### Standard Installation
 
 1. Install dependencies:
 ```bash
@@ -43,25 +49,84 @@ npm start
 http://localhost:3000
 ```
 
+4. Login with default credentials:
+   - Username: `admin`
+   - Password: `admin123`
+
+### Docker Installation
+
+1. Build and run with Docker Compose:
+```bash
+docker-compose up -d
+```
+
+2. Access the application:
+```
+http://localhost:3000
+```
+
+3. Stop the application:
+```bash
+docker-compose down
+```
+
+4. View logs:
+```bash
+docker-compose logs -f
+```
+
+### Docker Commands
+
+```bash
+# Build the image
+docker-compose build
+
+# Start in background
+docker-compose up -d
+
+# Stop containers
+docker-compose down
+
+# Remove volumes (deletes database)
+docker-compose down -v
+
+# Restart
+docker-compose restart
+
+# View logs
+docker-compose logs -f pos-system
+```
+
 ## Usage
 
-### Adding Products
-1. Click "Add Product" button in the header
-2. Fill in product details (name, price, rack number, stock)
-3. Click "Save Product"
+### Login
+1. Go to http://localhost:3000
+2. Enter username and password
+3. Click Login
 
-### Creating an Invoice
-1. Search for products using the search bar
-2. Click on products to add them to cart
-3. Enter customer name (required) and contact
-4. Adjust quantities using +/- buttons
-5. Add discount or tax if needed
-6. Click "Generate & Print Invoice"
+### POS System
+1. Search for products
+2. Click products to add to cart
+3. Enter customer details
+4. Adjust quantities, discount, and tax
+5. Generate and print invoice
 
-### Viewing History
-- Click "History" button to view past invoices
+### Inventory Management
+1. Click "Inventory" button in header
+2. View statistics and charts
+3. Search products
+4. Edit product details
+5. Delete products
+
+### Invoice History
+1. Click "History" button
+2. Search by mobile number
+3. Reprint any invoice
 
 ## Database Schema
+
+**users**
+- id, username, password, created_at
 
 **products**
 - id, name, price, rack_no, stock, category
@@ -74,10 +139,39 @@ http://localhost:3000
 
 ## API Endpoints
 
+### Authentication
+- `POST /api/login` - User login
+- `POST /api/logout` - User logout
+- `GET /api/auth/check` - Check authentication status
+
+### Products
 - `GET /api/products?search=query` - Get all products or search
 - `POST /api/products` - Add new product
-- `GET /api/invoices?id=123` - Get invoices or specific invoice
+- `PUT /api/products/:id` - Update product
+- `DELETE /api/products/:id` - Delete product
+
+### Invoices
+- `GET /api/invoices?id=123` - Get specific invoice
+- `GET /api/invoices?contact=phone` - Search by contact
 - `POST /api/invoices` - Create new invoice
+
+## Environment Variables
+
+- `DATABASE_PATH` - Path to SQLite database file (default: `pos.db`)
+- `NODE_ENV` - Environment mode (default: `development`)
+
+## Docker Volumes
+
+The application uses a Docker volume to persist the database:
+- Volume name: `pos-data`
+- Mount point: `/app/data`
+- Database file: `/app/data/pos.db`
+
+## Default Data
+
+The system comes with:
+- 1 admin user (username: admin, password: admin123)
+- 30 sample hardware products with stock
 
 ## License
 

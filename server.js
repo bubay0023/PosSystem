@@ -1,4 +1,4 @@
-const express = require('express');
+ const express = require('express');
 const Database = require('better-sqlite3');
 const cors = require('cors');
 const path = require('path');
@@ -6,7 +6,8 @@ const session = require('express-session');
 const bcrypt = require('bcryptjs');
 
 const app = express();
-const db = new Database('pos.db');
+const dbPath = process.env.DATABASE_PATH || 'pos.db';
+const db = new Database(dbPath);
 
 app.use(cors());
 app.use(express.json());

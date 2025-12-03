@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  pos-system:
+    build: .
+    container_name: pos-system
+    ports:
+      - "3000:3000"
+    volumes:
+      - pos-data:/app/data
+    environment:
+      - NODE_ENV=production
+      - DATABASE_PATH=/app/data/pos.db
+    restart: unless-stopped
+    networks:
+      - pos-network
+
+volumes:
+  pos-data:
+    driver: local
+
+networks:
+  pos-network:
+    driver: bridge
